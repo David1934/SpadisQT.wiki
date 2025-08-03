@@ -1,4 +1,4 @@
-# SpadisQT 应用程序模块功能描述
+# SpadisQT 应用程序功能介绍
 
 
 ## 一、核心概述  
@@ -165,3 +165,10 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 | 缓冲区入队     | `VIDIOC_QBUF`             | 将空闲缓冲区加入采集队列     |
 | 缓冲区出队     | `VIDIOC_DQBUF`            | 获取填充好数据的缓冲区       |
 | 停止流传输     | `VIDIOC_STREAMOFF`        | 停止视频数据采集            |
+
+## 五、几个重要的编译开关功能说明：
+|                  编译开关                  |               所在文件                |                                作用                                |
+| ----------------------------------------- | ------------------------------------ | ------------------------------------------------------------------ |
+| RUN_ON_EMBEDDED_LINUX                     | SpadisQT.pro                         | 定义它，则运行在嵌入平台，否则运行在PC上Linux系统，操控电脑上的rgb摄像头 |
+| STANDALONE_APP_WITHOUT_HOST_COMMUNICATION | SpadisQT.pro 或 SpadisQT_console.pro | 定义它，则编译生成独立的应用，不与PC端SpadisApp通讯                    |
+| CONSOLE_APP_WITHOUT_GUI                   | SpadisQT_console.pro                 | 定义它，则编译生成无GUI界面的命令行应用                                |
