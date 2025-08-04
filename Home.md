@@ -90,7 +90,7 @@ chmod +x /usr/bin/SpadisQT_console
 
 
 ## 五、代码模块功能解析
- 详见[function_description.md](function_description.md)
+ 详见[function_description](function_description)
 
 ## 六、许可证信息
 SpadisQT 遵循以下开源许可证：
