@@ -4,9 +4,7 @@
 ## 一、核心概述  
 SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式Linux系统（如RK3568，Linux 5.10内核）。其核心功能是通过V4L2框架采集传感器原始MIPI数据，经专有算法库处理生成深度图或灰度图，并以RGB色彩可视化展示。应用支持SPOT和FLOOD两种dToF模组，依赖QT 5.x构建，仅支持Linux系统（因需使用Linux的V4L2 API）。
 
-
 ## 二、模块划分与功能解析  
-
 
 ### 1. 应用入口与全局控制模块  
 **核心文件**：`main.cpp`、`globalapplication.cpp`、`globalapplication.h`  
@@ -14,7 +12,7 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 #### 功能描述：  
 - **程序启动与初始化**：`main.cpp`作为入口，初始化QT应用实例（`GlobalApplication`），控制单实例运行（通过`QLockFile`），注册Linux信号处理（如`SIGINT`、`SIGSEGV`），启动主窗口（`MainWindow`）。  
 - **全局状态管理**：`GlobalApplication`继承自`QApplication`，管理全局配置参数，包括：  
-  - 传感器类型（RGB/dToF）、工作模式（如dToF的`WK_DTOF_PHR`/`WK_DTOF_FHR`，RGB的`NV12`/`YUYV`）；  
+  - 传感器类型（RGB/dToF）、工作模式（如dToF的`WK_DTOF_PCM`/`WK_DTOF_FHR`，RGB的`NV12`/`YUYV`）；  
   - 环境类型（室内/室外）、测量模式（常规/短距/全距）、帧率、功耗模式等；  
   - 深度图可视化范围（灰度/实际距离的映射范围）。  
 - **模块注册与访问**：提供`V4L2`（视频采集）和`Misc_Device`（硬件交互）实例的注册与全局访问接口，实现跨模块资源共享。  
@@ -134,7 +132,7 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 
 通过以上模块的协同，SpadisQT实现了dToF传感器数据的采集、处理、可视化及主机交互的完整功能，为ADS6401传感器提供了便捷的演示与调试工具。
 
-## 四、V4L2框架流程说明：
+## 四、V4L2框架相关流程说明：
 1. **初始化阶段**：  
    通过构造函数加载传感器参数（工作模式、设备节点等），`init()`方法预设不同模式（如DTOF的PHR/FHR模式、RGB的NV12/YUYV模式）的基础配置（分辨率、像素格式等）。
 
@@ -166,7 +164,45 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 | 缓冲区出队     | `VIDIOC_DQBUF`            | 获取填充好数据的缓冲区       |
 | 停止流传输     | `VIDIOC_STREAMOFF`        | 停止视频数据采集            |
 
-## 五、几个重要的编译开关功能说明：
+## 五、misc设备功能说明：
+
+|             操作             |               ioctl命令                |                                      作用                                       |
+| ---------------------------- | ------------------------------------- | ------------------------------------------------------------------------------- |
+| 获取dToF模组常量参数          | `ADAPS_GET_DTOF_MODULE_STATIC_DATA`   | 获取模组类型,内置标定参数eeprom容量,otp参数,eeprom标定数据等*                        |
+| dToF参数初始化                | `ADAPS_SET_DTOF_INITIAL_PARAM`        | 设置dToF初始参数                                                                 |
+| 获取dToF模组运行时状态参数     | `ADAPS_GET_DTOF_RUNTIME_STATUS_PARAM` | 获取模组内部温度，需要的vop电压和pvdd电压等                                         |
+| 获取dToF模组曝光相关寄存器的值 | `ADAPS_GET_DTOF_EXPOSURE_PARAM`       | 获取模组配置的粗曝光、精曝光、灰度曝光，激光周期的寄存器值，以便传给算法库              |
+| 获取指定寄存器的值             | `ADTOF_GET_DEVICE_REGISTER`           | 获取指定寄存器的值，该功能主要用于与PC端SpadisApp通讯，上报给PC端                     |
+| 修改指定寄存器的值             | `ADTOF_SET_DEVICE_REGISTER`           | 修改指定寄存器的值，该功能主要用于与PC端SpadisApp通讯，方便用户在上位机临时修改寄存器值 |
+
+* 当使用ADAPS_GET_DTOF_MODULE_STATIC_DATA上报模组的常量参数时，标定数据eeprom的内容，并不是直接由ioctl命令本身来传输，而是使用提前mmap好的Linux kernel space和user space共享的内存空间来存储，参考misc_device.cpp的构造函数相关代码：
+```
+Misc_Device::Misc_Device()
+{
+    ...
+    if ((fd_4_misc = open(devnode_4_misc, O_RDWR)) == -1)
+    {
+        DBG_ERROR("Fail to open device %s , errno: %s (%d)...", 
+            devnode_4_misc, strerror(errno), errno);
+        return;
+    }
+
+    if (0 != fd_4_misc)
+    {
+        mmap_buffer_base = mmap(NULL_POINTER, mmap_buffer_max_size, PROT_READ | PROT_WRITE, MAP_SHARED, fd_4_misc, 0);
+        if (mmap_buffer_base == MAP_FAILED) {
+            DBG_ERROR("Failed to mmap buffer, mmap_buffer_max_size: %d...", mmap_buffer_max_size);
+            return;
+        }
+        mapped_eeprom_data_buffer = (u8* ) mmap_buffer_base;
+        ...
+    }
+}
+
+
+```
+
+## 六、几个重要的编译开关功能说明：
 |                  编译开关                  |               所在文件                |                                作用                                |
 | ----------------------------------------- | ------------------------------------ | ------------------------------------------------------------------ |
 | RUN_ON_EMBEDDED_LINUX                     | SpadisQT.pro                         | 定义它，则运行在嵌入平台，否则运行在PC上Linux系统，操控电脑上的rgb摄像头 |

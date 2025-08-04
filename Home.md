@@ -7,7 +7,7 @@ SpadisQT 是一款针对 ADAPS Photonics 公司 ADS6401 dToF（直接飞行时�
 - **适用传感器**：ADAPS ADS6401 dToF 传感器，支持两种模组类型（SPOT散点模组、FLOOD 面阵模组）。
 - **测试平台**：已在 RK3568 开发板（Linux 5.10 内核）上验证。
 - **开发框架**：基于 QT 5.x 构建，依赖 V4L2 接口（因此仅支持 Linux 系统，不支持 Windows）。
-
+![SpadisQT](vx_images/411679556486902.png)
 
 ## 二、核心功能
 1. **数据采集**：通过 V4L2 框架与传感器交互，获取原始 MIPI 数据。
