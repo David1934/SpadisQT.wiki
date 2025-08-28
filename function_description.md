@@ -151,7 +151,7 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
    停止流传输后，解除缓冲区映射并关闭设备文件描述符，释放资源。
 
 
-### 核心API调用总结：
+### 常见的v4l2 camera ioctl命令：
 |     操作      |       关键ioctl命令        |            作用            |
 | ------------- | ------------------------- | ------------------------- |
 | 枚举媒体实体   | `MEDIA_IOC_ENUM_ENTITIES` | 查找传感器子设备节点         |
@@ -164,7 +164,72 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 | 缓冲区出队     | `VIDIOC_DQBUF`            | 获取填充好数据的缓冲区       |
 | 停止流传输     | `VIDIOC_STREAMOFF`        | 停止视频数据采集            |
 
+### 如何获得当前SoC平台下，mipi raw data的实际大小（**total_bytes_per_line**）
+可以参考SpadisQT项目v4l2.cpp的如下代码 41-46行
+```
+int V4L2::Capture_frame()
+{
+    struct v4l2_buffer  v4l2_buf;
+    struct v4l2_plane v4l2_planes[FMT_NUM_PLANES];
+    int bytesused;
+    struct timeval tv;
+    long currTimeUsec;
+
+    if (0 == fd || ioctl(fd, VIDIOC_DQBUF, &v4l2_buf) == -1) {
+        DBG_ERROR("Fail to dequeue buffer, fd: %d errno: %s (%d)...", fd,
+            strerror(errno), errno);
+        return 0 - __LINE__;
+    }
+
+    if (V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE == buf_type)
+        bytesused = v4l2_buf.m.planes[0].bytesused;
+    else
+        bytesused = v4l2_buf.bytesused;
+
+    gettimeofday(&tv,NULL_POINTER);
+    rxFrameCnt++;
+
+    if (0 == firstFrameTimeUsec)
+    {
+        firstFrameTimeUsec = tv.tv_sec*1000000 + tv.tv_usec;
+
+        switch (pixel_format) {
+            case V4L2_PIX_FMT_YUYV:
+                bits_per_pixel = 12;
+                break;
+
+            case V4L2_PIX_FMT_NV12:
+                bits_per_pixel = 12;
+            break;
+
+            case V4L2_PIX_FMT_SBGGR8:
+            default:
+                bits_per_pixel = 8;
+                break;
+        }
+        total_bytes_per_line = bytesused/snr_param.raw_height;
+        payload_bytes_per_line = (snr_param.raw_width * bits_per_pixel)/8;
+        padding_bytes_per_line = total_bytes_per_line - payload_bytes_per_line;
+        DBG_NOTICE("------frame raw size: %d X %d, bits_per_pixel: %d, payload_bytes_per_line: %d, total_bytes_per_line: %d, padding_bytes_per_line: %d, frame_buffer_size: %d---\n",
+            snr_param.raw_width, snr_param.raw_height,
+            bits_per_pixel, payload_bytes_per_line, total_bytes_per_line, padding_bytes_per_line, bytesused);
+    }
+    else {
+        currTimeUsec = tv.tv_sec*1000000 + tv.tv_usec;
+        streamed_timeUs = (currTimeUsec - firstFrameTimeUsec);
+        mipi_rx_fps = (rxFrameCnt * 1000000) / streamed_timeUs;
+    }
+```
+
+在rk3568 Linux系统下，输出如下
+
+```
+[2025-08-28 14:49:52.269.640.648] NOTICE: <v4l2.cpp-Capture_frame() 769> ------script_loaded: 0, workmode: 2, frame raw size: 4104 X 32, bits_per_pixel: 8, payload_bytes_per_line: 4104, total_bytes_per_line: 4352per_line: 248, frame_buffer_size: 139264---
+```
+
+
 ## 五、misc设备功能说明：
+### 我司自定义的ioctl命令(操控misc_dev设备)：
 
 |             操作             |               ioctl命令                |                                      作用                                       |
 | ---------------------------- | ------------------------------------- | ------------------------------------------------------------------------------- |
@@ -208,3 +273,36 @@ Misc_Device::Misc_Device()
 | RUN_ON_EMBEDDED_LINUX                     | SpadisQT.pro                         | 定义它，则运行在嵌入平台，否则运行在PC上Linux系统，操控电脑上的rgb摄像头 |
 | STANDALONE_APP_WITHOUT_HOST_COMMUNICATION | SpadisQT.pro 或 SpadisQT_console.pro | 定义它，则编译生成独立的应用，不与PC端SpadisApp通讯                    |
 | CONSOLE_APP_WITHOUT_GUI                   | SpadisQT_console.pro                 | 定义它，则编译生成无GUI界面的命令行应用                                |
+
+## 七、算法库(libadaps_swift_decode.so)配套的xml文件：
+```
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- copy this file to "SpadisPC\out\x64\Debug" for windows and to /vendor/etc/camera for linux&android	-->
+<Algorithm>
+    <UseMultiThread>false</UseMultiThread>
+	<IndoorOffset>0.000</IndoorOffset>
+	<OutdoorOffset>0.000</OutdoorOffset>
+	<FhrFullOffset>0.000</FhrFullOffset>
+	<OutdoorFhrFullOffset>0.000</OutdoorFhrFullOffset>
+	<!-- ConvolutionType now is set to 0:CPU 、1:NEON 、2:DSP(Android) or AVX (windows)	-->
+	<ConvolutionType>1</ConvolutionType>
+	<IsUndistort>true</IsUndistort>
+
+	<!-- SM8450 and windows:1032  SM8250:1040  SM8550:1040 Hisilicon:1056 RK3568/RK3588:1280-->
+    <BufferWidthPHR>1280</BufferWidthPHR>
+
+	<!-- SM8450 and windows:4104  SM8250:4112  SM8550:4112 Hisilicon:4128 RK3568/RK3588:4352 -->
+	<BufferWidthFHR>4352</BufferWidthFHR>
+	<IsConfidenceFilterUsed>false</IsConfidenceFilterUsed>
+	<IsAntiCrosstalk>false</IsAntiCrosstalk>
+	<MultiPeakMinbinThreshold>10</MultiPeakMinbinThreshold>
+	<!-- time bin interval : 125, 250 or 500 -->
+	<TimeBinInterval>250</TimeBinInterval>
+	<!-- Module Type 0:Spots module, 1:array module -->
+	<ModuleType>0</ModuleType>
+	<!-- FrameAccumulateCount -->
+	<FrameAccumulateCount>1</FrameAccumulateCount>
+</Algorithm>
+```
+
+其中BufferWidthFHR要根据所用的SoC平台，获得正确的值（参考第四节），来进行修改。

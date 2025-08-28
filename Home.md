@@ -28,7 +28,7 @@ SpadisQT 是一款针对 ADAPS Photonics 公司 ADS6401 dToF（直接飞行时�
 
 ### 3.2 硬件支持
 - **开发板**：RK3568（已验证），需支持 QT 环境。
-- **传感器**：ADAPS ADS6401 dToF 传感器（SPOT 或 FLOOD 模块）。
+- **传感器**：ADAPS ADS6401 dToF 传感器（SPOT散点模组、FLOOD 面阵模组）。
 
 
 ## 四、构建与部署
@@ -68,6 +68,12 @@ scp /您的/构建/路径/libAdapsSender.so root@[开发板IP]:/vendor/lib64/
 scp /您的/构建/路径/adapsdepthsettings.xml root@[开发板IP]:/vendor/etc/camera/
 scp /您的/构建/路径/SpadisQT root@[开发板IP]:/usr/bin/
 scp /您的/构建/路径/SpadisQT_console root@[开发板IP]:/usr/bin/
+例如：
+scp Z:\for_docker\david\rk_build2025\app\SpadisQT\libadaps_swift_decode.so root@[fe80::5047:afff:fe7a:1234]:/vendor/lib64/
+scp Z:\for_docker\david\rk_build2025\app\SpadisQT\libAdapsSender.so root@[fe80::5047:afff:fe7a:1234]:/vendor/lib64/
+scp Z:\for_docker\david\rk_build2025\app\SpadisQT\adapsdepthsettings.xml root@[fe80::5047:afff:fe7a:1234]:/vendor/etc/camera/
+scp Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT root@[fe80::5047:afff:fe7a:1234]:/usr/bin/
+scp Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT_console root@[fe80::5047:afff:fe7a:1234]:/usr/bin/
 ```
 
 #### **步骤 2B：通过 ADB 复制文件**
@@ -79,6 +85,12 @@ adb push /您的/构建/路径/libAdapsSender.so /vendor/lib64/
 adb push /您的/构建/路径/adapsdepthsettings.xml /vendor/etc/camera/
 adb push /您的/构建/路径/SpadisQT /usr/bin/
 adb push /您的/构建/路径/SpadisQT_console /usr/bin/
+例如：
+adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\libadaps_swift_decode.so /vendor/lib64/
+adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\libAdapsSender.so /vendor/lib64/
+adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\adapsdepthsettings.xml /vendor/etc/camera/
+adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT /usr/bin/
+adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT_console /usr/bin/
 ```
 
 #### **步骤 3：设置可执行权限**
