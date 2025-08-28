@@ -10,6 +10,7 @@
 
 
 #### 2. 代码目录说明
+   ```
 kernel/arch/arm64/boot/dts/rockchip/rk3568-evb1-ddr4-v10-linux-swift.dts
 kernel/arch/arm64/configs/rockchip_linux_swift_defconfig
 kernel/drivers/media/i2c/ads6401.c
@@ -23,6 +24,7 @@ kernel/drivers/media/platform/rockchip/cif/dev.h
 kernel/include/uapi/linux/adaps_dtof_uapi.h
 kernel/include/uapi/linux/adaps_types.h
 kernel/include/uapi/linux/rk-camera-module.h
+   ```
 
 
 #### 3. 移植步骤
@@ -360,7 +362,7 @@ static const struct v4l2_subdev_ops sensor_subdev_ops =
 
    ```
 
-##### 4.3 v4l2 camera驱动需要实现的一些关键回调函数
+##### 4.3 misc_dev设备的ioctl函数
    ```
 static long misc_device_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {

@@ -6,6 +6,7 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 
 ## 二、模块划分与功能解析  
 
+![Classes_in_SpadisQT](vx_images/51539171388015.png)
 ### 1. 应用入口与全局控制模块  
 **核心文件**：`main.cpp`、`globalapplication.cpp`、`globalapplication.h`  
 
