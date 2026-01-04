@@ -45,7 +45,7 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 
 
 ### 4. dToF数据处理核心模块  
-**核心文件**：`adaps_dtof.cpp`、`adaps_dtof.h`  
+**核心文件**：`adaps_dtof.cpp`、`adaps_dtof.h`、`depthmapwrapper.h`
 
 #### 功能描述：  
 - **原始数据解码**：调用专有算法库（如`DepthMapWrapperProcessFrame`），将传感器原始MIPI数据解码为16位深度图（低14位为距离，高2位为置信度）。  
@@ -275,7 +275,7 @@ Misc_Device::Misc_Device()
 | STANDALONE_APP_WITHOUT_HOST_COMMUNICATION | SpadisQT.pro 或 SpadisQT_console.pro | 定义它，则编译生成独立的应用，不与PC端SpadisApp通讯                    |
 | CONSOLE_APP_WITHOUT_GUI                   | SpadisQT_console.pro                 | 定义它，则编译生成无GUI界面的命令行应用                                |
 
-## 七、算法库(libadaps_swift_decode.so)配套的xml文件：
+## 七、算法库(libadaps_swift_decode.so)配套的adapsdepthsettings.xml文件：
 ```
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- copy this file to "SpadisPC\out\x64\Debug" for windows and to /vendor/etc/camera for linux&android	-->
@@ -306,4 +306,7 @@ Misc_Device::Misc_Device()
 </Algorithm>
 ```
 
-其中BufferWidthFHR要根据所用的SoC平台，获得正确的值（参考第四节），来进行修改。
+注意：
+ 1. adapsdepthsettings.xml需要拷贝到开发板的/vendor/etc/camera/，详见“构建步骤”章节
+ 2. BufferWidthFHR的作用是告诉算法库输入的帧buffer的每一行有多少个字节，以便算法库跳过padding字节正确找到下一行，该配置要根据所用的SoC平台，
+    获得正确的值（参考第四节），来进行修改。

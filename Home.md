@@ -4,16 +4,16 @@
 ## 一、项目概述
 SpadisQT 是一款针对 ADAPS Photonics 公司 ADS6401 dToF（直接飞行时间）传感器的演示应用，旨在嵌入式 Linux 系统上运行。该应用通过 V4L2 框架采集传感器的原始 MIPI 数据，经专有算法库处理后转换为深度或灰度数据，并以 RGB 色彩可视化深度信息，方便用户直观解读。
 
-- **适用传感器**：ADAPS ADS6401 dToF 传感器，支持两种模组类型（SPOT散点模组、FLOOD 面阵模组）。
+- **适用传感器**：ADAPS ADS6401 dToF 传感器模组。
 - **测试平台**：已在 RK3568 开发板（Linux 5.10 内核）上验证。
 - **开发框架**：基于 QT 5.x 构建，依赖 V4L2 接口（因此仅支持 Linux 系统，不支持 Windows）。
-![SpadisQT](vx_images/411679556486902.png)
+
 
 ## 二、核心功能
 1. **数据采集**：通过 V4L2 框架与传感器交互，获取原始 MIPI 数据。
 2. **数据处理**：利用专有算法库将原始数据转换为深度数据或灰度数据。
 3. **可视化展示**：将深度信息转换为 RGB 色彩进行展示，提升可读性。
-4. **模块识别**：通过 `ADAPS_GET_DTOF_MODULE_STATIC_DATA` ioctl 命令，从 Linux 内核驱动（`ads6401`）获取当前传感器模组类型（SPOT散点模组、FLOOD 面阵模组）。
+4. **模块识别**：通过 `ADAPS_GET_DTOF_MODULE_STATIC_DATA` ioctl 命令，从 Linux 内核驱动（`ads6401`）获取当前传感器模组类型。
 5. **辅助工具**：提供 CRC 校验、文件操作、图像格式转换（如 NV12 转 RGB、YUYV 转 RGB）等工具函数。
 6. **系统集成**：支持单例运行控制、信号处理（如 SIGINT、SIGTERM 等）、环境变量配置等。
 
@@ -28,7 +28,7 @@ SpadisQT 是一款针对 ADAPS Photonics 公司 ADS6401 dToF（直接飞行时�
 
 ### 3.2 硬件支持
 - **开发板**：RK3568（已验证），需支持 QT 环境。
-- **传感器**：ADAPS ADS6401 dToF 传感器（SPOT散点模组、FLOOD 面阵模组）。
+- **传感器**：ADAPS ADS6401 dToF 传感器模组。
 
 
 ## 四、构建与部署
@@ -98,7 +98,15 @@ adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT_console /usr/bin
 chmod +x /usr/bin/SpadisQT
 chmod +x /usr/bin/SpadisQT_console
 ```
- 
+
+
+#### **步骤 4：运行应用**
+```
+/usr/bin/SpadisQT
+或
+/usr/bin/SpadisQT_console
+```
+![SpadisQT](vx_images/411679556486902.png)
 
 
 ## 五、代码模块功能解析
