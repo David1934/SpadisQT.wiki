@@ -1,6 +1,6 @@
 # SpadisQT — 软件架构
 
-[English](architecture) · [文档索引](Developer-Docs.zh_CN)
+[English](architecture.md) · [文档索引](README.zh_CN.md)
 
 SpadisQT 是一个**用户态 Qt 5 应用**，它将 ADAPS ADS6401 dToF 传感器的原始 MIPI 帧解码为
 深度 / 灰度 / 点云数据，进行可视化，并可选地推流到上位机。它是 `ads6401` 内核驱动与两个
@@ -58,7 +58,7 @@ SpadisQT 是一个**用户态 Qt 5 应用**，它将 ADAPS ADS6401 dToF 传感�
 - `Host_Communication::start_capture` / `stop_capture` 来自上位机传输回调，投递到工作线程。
 - 帧上传（`upload_frame_*`）由工作线程**直接调用** `Host_Communication` 单例。
 
-单帧时序见 [数据流程](data-flow.zh_CN)。
+单帧时序见 [数据流程](data-flow.zh_CN.md)。
 
 ## 4. 编译期特性开关
 
@@ -79,7 +79,7 @@ SpadisQT 是一个**用户态 Qt 5 应用**，它将 ADAPS ADS6401 dToF 传感�
 
 ## 5. 版本契约
 
-两组版本号必须保持一致（见 [API 文档 §6](api-reference.zh_CN#6-解码库契约-depthmapwrapperh)）：
+两组版本号必须保持一致（见 [API 文档 §6](api-reference.zh_CN.md#6-解码库契约-depthmapwrapperh)）：
 
 - **应用版本** —— `common.h` 中的 `VERSION_MAJOR/MINOR/REVISION` + `LAST_MODIFIED_TIME`
   （git 提交以 `v3.6.9_LM20260605A` 形式打标签）。

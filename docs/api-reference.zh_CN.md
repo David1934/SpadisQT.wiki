@@ -1,6 +1,6 @@
 # SpadisQT — API 文档
 
-[English](api-reference) · [文档索引](Developer-Docs.zh_CN)
+[English](api-reference.md) · [文档索引](README.zh_CN.md)
 
 本参考涵盖**内部 C++ 类 API**、关键共享类型，以及应用所依赖的三套外部契约：解码库
 （`depthmapwrapper.h`）、上位机协议（`host_device_comm_types.h`）、`ads6401` 内核 ioctl
@@ -82,7 +82,7 @@ void adaps_dtof_release();
 ```
 
 `dtof_frame_decode()` 是核心调用：输入原始字节，输出 depth16 / 点云 / 直方图缓冲区。输出
-格式见 [数据流程 §3](data-flow.zh_CN#3-depth16-格式)。
+格式见 [数据流程 §3](data-flow.zh_CN.md#3-depth16-格式)。
 
 ---
 

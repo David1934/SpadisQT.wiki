@@ -1,24 +1,24 @@
 # SpadisQT Developer Documentation
 
-[简体中文](Developer-Docs.zh_CN) · [Project README](Home) · [Porting Guide](SpadisQT_Porting_Guide_EN)
+[简体中文](README.zh_CN.md) · [Project README](../Home.md) · [Porting Guide](../documents/SpadisQT_Porting_Guide_EN.md)
 
 This folder is the **technical reference** for developers working *inside* the SpadisQT
 code base. For a hands-on, step-by-step porting/integration walkthrough (hardware bring-up,
-toolchain, deployment, tuning), use the [Porting & Development Guide](SpadisQT_Porting_Guide_EN)
+toolchain, deployment, tuning), use the [Porting & Development Guide](../documents/SpadisQT_Porting_Guide_EN.md)
 instead.
 
 ## Contents
 
 | Document | What it covers |
 |----------|----------------|
-| [Architecture](architecture) | Layered design, the seven core classes, threading model, compile-time feature switches. |
-| [Data Flow](data-flow) | The frame pipeline end to end, the depth16 format, work modes, and per-frame control flow. |
-| [API Reference](api-reference) | Public class APIs, key enums/structs, the algo-lib `DepthMapWrapper*` contract, host commands, `/dev/ads6401` ioctls, and runtime env-var toggles. |
-| [Build Environment](build-environment) | Local dependency setup, the aarch64 cross-build requirement, and how to run a host compile-check. |
+| [Architecture](architecture.md) | Layered design, the seven core classes, threading model, compile-time feature switches. |
+| [Data Flow](data-flow.md) | The frame pipeline end to end, the depth16 format, work modes, and per-frame control flow. |
+| [API Reference](api-reference.md) | Public class APIs, key enums/structs, the algo-lib `DepthMapWrapper*` contract, host commands, `/dev/ads6401` ioctls, and runtime env-var toggles. |
+| [Build Environment](build-environment.md) | Local dependency setup, the aarch64 cross-build requirement, and how to run a host compile-check. |
 
 ## Diagrams
 
-All diagrams are generated from Graphviz sources under [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams)
+All diagrams are generated from Graphviz sources under [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams/)
 by [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh). **Do not edit the rendered images by
 hand** — edit the `.dot` source and re-run the script:
 

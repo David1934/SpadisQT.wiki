@@ -4,7 +4,7 @@
 
 **A Qt 5 demo application that captures, decodes and visualizes depth data from the ADAPS ADS6401 direct-Time-of-Flight (dToF) sensor on embedded Linux.**
 
-[简体中文](README_zh_CN) · [Porting & Development Guide](SpadisQT_Porting_Guide_EN) · [移植与开发指南](SpadisQT_移植与开发指南)
+[简体中文](README_zh_CN.md) · [Porting & Development Guide](documents/SpadisQT_Porting_Guide_EN.md) · [移植与开发指南](documents/SpadisQT_移植与开发指南.md)
 
 [![License](https://img.shields.io/badge/License-LGPLv3-blue.svg)](https://opensource.org/licenses/LGPL-3.0)
 [![Platform](https://img.shields.io/badge/Platform-Embedded%20Linux-green.svg)](#requirements)
@@ -71,7 +71,7 @@ SpadisQT is a thin userspace layer over the `ads6401` kernel driver and two preb
 
 > **Depth16 format** — a modified Android `DEPTH16`: the low **14 bits** carry the distance (extending the max range to **16.384 m**) and the high **2 bits** carry the confidence level (`DEPTH_MASK` / `CONFIDENCE_MASK` in `adaps_dtof.h`).
 
-> 🧭 **Going deeper?** The [developer documentation](Developer-Docs) adds a threading model, a single-frame sequence diagram, and a full API reference. All diagrams are generated from Graphviz sources via [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh).
+> 🧭 **Going deeper?** The [developer documentation](docs/README.md) adds a threading model, a single-frame sequence diagram, and a full API reference. All diagrams are generated from Graphviz sources via [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh).
 
 ---
 
@@ -88,7 +88,7 @@ SpadisQT is a thin userspace layer over the `ads6401` kernel driver and two preb
 - For the GUI build: a working display backend on the board (X11, Wayland, EGLFS or LinuxFB).
 
 > ℹ️ Make sure your board actually supports Qt before starting — that setup is outside the scope of this project.
-> The full dependency list and a host-side **compile-check** (validate the sources compile on an x86_64 box without a sysroot) are in [docs/build-environment.md](build-environment).
+> The full dependency list and a host-side **compile-check** (validate the sources compile on an x86_64 box without a sysroot) are in [docs/build-environment.md](docs/build-environment.md).
 
 ---
 
@@ -115,9 +115,9 @@ SpadisQT                     # GUI    (needs a display)
 SpadisQT_console             # headless
 ```
 
-📖 **New to this?** The step-by-step **[Porting & Development Guide](SpadisQT_Porting_Guide_EN)** walks through hardware verification, toolchain setup, configuration, deployment, tuning and troubleshooting from scratch.
+📖 **New to this?** The step-by-step **[Porting & Development Guide](documents/SpadisQT_Porting_Guide_EN.md)** walks through hardware verification, toolchain setup, configuration, deployment, tuning and troubleshooting from scratch.
 
-> 🧪 **No sysroot yet?** You can still validate that the sources compile on a plain x86_64 Linux host (`sudo apt-get install -y qtbase5-dev qtbase5-dev-tools libssl-dev zlib1g-dev`, then `qmake` + `make`). The final link will fail on the aarch64 `.so` — that's expected. Details in [docs/build-environment.md](build-environment).
+> 🧪 **No sysroot yet?** You can still validate that the sources compile on a plain x86_64 Linux host (`sudo apt-get install -y qtbase5-dev qtbase5-dev-tools libssl-dev zlib1g-dev`, then `qmake` + `make`). The final link will fail on the aarch64 `.so` — that's expected. Details in [docs/build-environment.md](docs/build-environment.md).
 
 ---
 
@@ -147,20 +147,20 @@ See the porting guide for the full reference tables.
 
 ## 7. Documentation
 
-**Developer reference** (the code internals) — [`docs/`](Developer-Docs):
+**Developer reference** (the code internals) — [`docs/`](docs/README.md):
 
-- **[Architecture](architecture)** — layered design, core classes, threading, compile-time switches.
-- **[Data Flow](data-flow)** — the frame pipeline, depth16 format, work modes.
-- **[API Reference](api-reference)** — class APIs, the decode-lib & host-protocol contracts, env-var toggles.
-- **[Build Environment](build-environment)** — dependencies, cross-build, host compile-check.
+- **[Architecture](docs/architecture.md)** — layered design, core classes, threading, compile-time switches.
+- **[Data Flow](docs/data-flow.md)** — the frame pipeline, depth16 format, work modes.
+- **[API Reference](docs/api-reference.md)** — class APIs, the decode-lib & host-protocol contracts, env-var toggles.
+- **[Build Environment](docs/build-environment.md)** — dependencies, cross-build, host compile-check.
 
 **Integration guides** (getting it onto a board):
 
-- **[Porting & Development Guide (EN)](SpadisQT_Porting_Guide_EN)** — full hands-on guide for first-time integrators.
-- **[移植与开发指南 (中文)](SpadisQT_移植与开发指南)** — 中文完整移植开发文档。
-- **[Ads6401 dToF SDK for Linux — User Guide (PDF)](Ads6401_dToF_SDK_For_Linux_User_Guide.pdf)** — the SDK reference manual.
+- **[Porting & Development Guide (EN)](documents/SpadisQT_Porting_Guide_EN.md)** — full hands-on guide for first-time integrators.
+- **[移植与开发指南 (中文)](documents/SpadisQT_移植与开发指南.md)** — 中文完整移植开发文档。
+- **[Ads6401 dToF SDK for Linux — User Guide (PDF)](documents/Ads6401_dToF_SDK_For_Linux_User_Guide.pdf)** — the SDK reference manual.
 
-> Every diagram in this repo is generated from Graphviz sources in [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams) by [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) — edit the `.dot`, not the image.
+> Every diagram in this repo is generated from Graphviz sources in [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams/) by [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) — edit the `.dot`, not the image.
 
 ---
 

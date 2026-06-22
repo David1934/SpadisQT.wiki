@@ -1,6 +1,6 @@
 # SpadisQT — Build Environment
 
-[简体中文](build-environment.zh_CN) · [Docs index](Developer-Docs)
+[简体中文](build-environment.zh_CN.md) · [Docs index](README.md)
 
 SpadisQT is an **embedded-Linux Qt 5 application**. The shipping binary is **aarch64** and
 links two aarch64-only prebuilt libraries, so a real target build needs an **aarch64 Qt 5
@@ -38,7 +38,7 @@ make -j"$(nproc)"
 
 `CONFIG(debug, debug|release)` selects the mode: Release defines `BUILD_4_RELEASE` and adds
 `-O3 -flto -fno-exceptions`; Debug keeps `-rdynamic` so the `backtrace()` crash handler in
-`main.cpp` resolves function names. See [Deployment](Home#5-deployment-layout) for
+`main.cpp` resolves function names. See [Deployment](../Home.md#5-deployment-layout) for
 where the artifacts go on the board.
 
 ---
@@ -89,4 +89,4 @@ tools/gen_diagrams.sh        # renders docs/images/*.{png,svg}, refreshes vx_ima
 ```
 
 Edit the `.dot` sources in `tools/diagrams/`, never the rendered images. See the
-[docs index](Developer-Docs#diagrams).
+[docs index](README.md#diagrams).

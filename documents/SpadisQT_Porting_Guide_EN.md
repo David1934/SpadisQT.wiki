@@ -1,7 +1,7 @@
 # SpadisQT Porting & Development Guide
 
 > This guide is written for **engineers meeting SpadisQT for the first time**. It walks through building, deploying and running the ADS6401 dToF reference app from scratch, and porting it to your own board.
-> Companion reading: [README (EN)](Home) · [SDK User Guide PDF](Ads6401_dToF_SDK_For_Linux_User_Guide.pdf) · [中文版](SpadisQT_移植与开发指南)
+> Companion reading: [README (EN)](../Home.md) · [SDK User Guide PDF](Ads6401_dToF_SDK_For_Linux_User_Guide.pdf) · [中文版](SpadisQT_移植与开发指南.md)
 
 ---
 
@@ -39,8 +39,8 @@ ADS6401 sensor  ──MIPI──►  ads6401 kernel driver  ──►  /dev/vide
 ```
 
 Full architecture & data flow are in the README:
-- [Architecture overview](vx_images/arch_overview.png)
-- [Frame data flow](vx_images/data_flow.png)
+- [Architecture overview](../vx_images/arch_overview.png)
+- [Frame data flow](../vx_images/data_flow.png)
 
 **Three things must be in place for the app to run:**
 1. The `ads6401` driver is in the kernel, and `/dev/video0`, `/dev/media0`, `/dev/ads6401` all exist;
@@ -227,7 +227,7 @@ adb push SpadisQT_console         /usr/bin/
 chmod +x /usr/bin/SpadisQT /usr/bin/SpadisQT_console
 ```
 
-Resulting on-board layout (see the [deployment diagram](vx_images/deployment.png)):
+Resulting on-board layout (see the [deployment diagram](../vx_images/deployment.png)):
 
 | Path | Content |
 |------|---------|

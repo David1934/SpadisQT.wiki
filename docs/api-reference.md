@@ -1,6 +1,6 @@
 # SpadisQT — API Reference
 
-[简体中文](api-reference.zh_CN) · [Docs index](Developer-Docs)
+[简体中文](api-reference.zh_CN.md) · [Docs index](README.md)
 
 This reference covers the **internal C++ class APIs**, the key shared types, and the three
 external contracts the app is built against: the decode library (`depthmapwrapper.h`), the
@@ -83,7 +83,7 @@ void adaps_dtof_release();
 ```
 
 `dtof_frame_decode()` is the central call: raw bytes in, depth16 / point-cloud / histogram
-buffers out. See [Data Flow §3](data-flow#3-the-depth16-format) for the output format.
+buffers out. See [Data Flow §3](data-flow.md#3-the-depth16-format) for the output format.
 
 ---
 
