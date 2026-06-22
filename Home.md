@@ -1,130 +1,171 @@
-# SpadisQT 技术文档
+<div align="center">
 
-> 📘 **权威开发文档以仓库内 `docs/` 为准**（双语，随代码同步更新）：
-> [开发文档索引](https://github.com/David1934/SpadisQT/blob/main/docs/README.zh_CN.md) ·
-> [架构](https://github.com/David1934/SpadisQT/blob/main/docs/architecture.zh_CN.md) ·
-> [数据流](https://github.com/David1934/SpadisQT/blob/main/docs/data-flow.zh_CN.md) ·
-> [API 参考](https://github.com/David1934/SpadisQT/blob/main/docs/api-reference.zh_CN.md) ·
-> [构建环境](https://github.com/David1934/SpadisQT/blob/main/docs/build-environment.zh_CN.md) ·
-> [移植与开发指南](https://github.com/David1934/SpadisQT/blob/main/documents/SpadisQT_%E7%A7%BB%E6%A4%8D%E4%B8%8E%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.md)。
-> 本 Wiki 提供概览与快速上手；具体细节、版本号与 API 一律以 `docs/` 为准。
+# SpadisQT — Reference App for the ADAPS ADS6401 dToF Sensor
 
-## 一、项目概述
-SpadisQT 是一款针对 ADAPS Photonics 公司 ADS6401 dToF（直接飞行时间）传感器的演示应用，旨在嵌入式 Linux 系统上运行。该应用通过 V4L2 框架采集传感器的原始 MIPI 数据，经专有算法库处理后转换为深度或灰度数据，并以 RGB 色彩可视化深度信息，方便用户直观解读。
+**A Qt 5 demo application that captures, decodes and visualizes depth data from the ADAPS ADS6401 direct-Time-of-Flight (dToF) sensor on embedded Linux.**
 
-- **适用传感器**：ADAPS ADS6401 dToF 传感器模组，覆盖四种模组类型 —— Spot、Small-Flood、Big FoV Flood、Big FoV V2 Flood（由内核驱动 `ads6401` 通过 `ADAPS_GET_DTOF_MODULE_STATIC_DATA` 上报当前类型）。
-- **测试平台**：已在 RK3568 开发板（Linux 5.10 内核）上验证。
-- **开发框架**：基于 QT 5.x 构建，依赖 V4L2 接口（因此仅支持 Linux 系统，不支持 Windows）。
+[简体中文](README_zh_CN.md) · [Porting & Development Guide](documents/SpadisQT_Porting_Guide_EN.md) · [移植与开发指南](documents/SpadisQT_移植与开发指南.md)
 
+[![License](https://img.shields.io/badge/License-LGPLv3-blue.svg)](https://opensource.org/licenses/LGPL-3.0)
+[![Platform](https://img.shields.io/badge/Platform-Embedded%20Linux-green.svg)](#requirements)
+[![Qt](https://img.shields.io/badge/Qt-5.x-brightgreen.svg)](https://doc.qt.io/qt-5/)
+[![SoC](https://img.shields.io/badge/Tested-RK3568%20%C2%B7%20Linux%205.10-orange.svg)](#requirements)
 
-## 二、核心功能
-1. **数据采集**：通过 V4L2 框架与传感器交互，获取原始 MIPI 数据。
-2. **数据处理**：利用专有算法库将原始数据转换为深度图、灰度图、**点云**（算法库 ≥ 3.5.6）及**点直方图**数据。
-3. **可视化展示**：将深度信息转换为 RGB 色彩进行展示，提升可读性。
-4. **模块识别**：通过 `ADAPS_GET_DTOF_MODULE_STATIC_DATA` ioctl 命令，从 Linux 内核驱动（`ads6401`）获取当前传感器模组类型。
-5. **辅助工具**：提供 CRC 校验、文件操作、图像格式转换（如 NV12 转 RGB、YUYV 转 RGB）等工具函数。
-6. **系统集成**：支持单例运行控制、信号处理（如 SIGINT、SIGTERM 等）、环境变量配置等。
+</div>
 
+---
 
-## 三、技术架构与依赖
-### 3.1 核心依赖
-- **操作系统**：嵌入式 Linux（测试通过 Linux 5.10 内核）。
-- **开发框架**：QT 5.x（用于 GUI 构建）。
-- **底层接口**：V4L2（视频捕获接口，用于与传感器交互）。
-- **算法支持**：ADAPS 专有 dToF 数据处理算法库。
+## 1. What is SpadisQT?
 
+`SpadisQT` is the official reference application for the **ADS6401 dToF sensor** from [ADAPS Photonics (灵明光子)](https://adapsphotonics.com/). It runs on **embedded Linux** and demonstrates the full sensor pipeline:
 
-### 3.2 硬件支持
-- **开发板**：RK3568（已验证），需支持 QT 环境。
-- **传感器**：ADAPS ADS6401 dToF 传感器模组。
+1. Capture raw MIPI data from the Swift dToF sensor through the **V4L2** framework.
+2. Decode the raw data into **depth / grayscale / point-cloud** using the proprietary `libadaps_swift_decode.so` algorithm library.
+3. Render depth as an **RGB color map** for intuitive visualization, and optionally **stream frames to a host PC tool**.
 
+It ships in two flavors built from the same code base:
 
-## 四、构建与部署
-### 4.1 前置条件
-- 开发板需预装 Linux 系统（推荐 5.10 内核）并支持 QT 5.x 环境。
-- 确保传感器驱动（`ads6401`）已正确安装，且 V4L2 设备节点可访问（如 `/dev/video0` 等，具体路径见 `common.h`）。
+| Target | Qt modules | UI | Use case |
+|--------|-----------|----|----------|
+| **`SpadisQT`** | `core` + `gui` + `widgets` | Full GUI window | Boards with a display / framebuffer |
+| **`SpadisQT_console`** | `core` only | Headless | Pipes / host-driven / no display |
 
+> ⚠️ Because it relies on Linux **V4L2** APIs, SpadisQT **cannot run on Windows**. It has been tested on **RK3568 with the Linux 5.10 kernel** (RK3588 device-node paths are also wired in).
 
-### 4.2 构建步骤
-1. 确保安装 Qt 开发环境 (包含 QMake)
+### Supported dToF modules
 
-1. 克隆仓库: git clone https://github.com/David1934/SpadisQT.git
- 
-1. 进入项目目录
- 
-1. 执行 qmake SpadisQT.pro 或 qmake SpadisQT_console.pro
- 
-1. 执行 make
+The ADS6401 chip drives four module types. The `ads6401` kernel driver reports the active type via the `ADAPS_GET_DTOF_MODULE_STATIC_DATA` ioctl:
 
-### 4.3 部署步骤  
-按以下步骤将 SpadisQT 部署到开发板：
+- **Spot** module
+- **Small-Flood** module
+- **Big FoV Flood** module
+- **Big FoV V2 Flood** module
 
-#### **步骤 1：创建必要目录**  
-执行以下命令：  
+### Live screenshots
+
+| GUI — depth color map | GUI — runtime view |
+|---|---|
+| ![SpadisQT](vx_images/172133286252452.png) | ![SpadisQT](vx_images/47092456821829.png) |
+
+---
+
+## 2. Architecture
+
+SpadisQT is a thin userspace layer over the `ads6401` kernel driver and two prebuilt aarch64 libraries.
+
+![Architecture overview](vx_images/arch_overview.png)
+
+| Component | File | Responsibility |
+|-----------|------|----------------|
+| `V4L2` | `v4l2.cpp/.h` | Sensor discovery, V4L2 setup, mmap buffer queue, `poll()` capture loop. Emits `rx_new_frame`. |
+| `FrameProcessThread` | `FrameProcessThread.cpp/.h` | Worker `QThread`. Owns `V4L2` + `ADAPS_DTOF`, drives decode, emits frames for display / upload. |
+| `ADAPS_DTOF` | `adaps_dtof.cpp/.h` | Wraps `libadaps_swift_decode.so`: raw → depth16 / grayscale / point cloud, plus the depth→RGB color map. |
+| `Misc_Device` | `misc_device.cpp/.h` | All `ioctl` traffic to `/dev/ads6401` (EEPROM, exposure, registers, module static data, config script, ROI-SRAM). |
+| `Host_Communication` | `host_comm.cpp/.h` | **Singleton** bridge to the host PC over `libAdapsSender.so` (commands in, frames out). |
+| `GlobalApplication` | `globalapplication.cpp/.h` | Global state / registry, reachable via the overridden `qApp` macro. |
+| `MainWindow` | `mainwindow.cpp/.h/.ui` | GUI receiver of decoded frames; degrades to a plain `QObject` in console builds. |
+
+### Frame data flow
+
+![Data flow](vx_images/data_flow.png)
+
+> **Depth16 format** — a modified Android `DEPTH16`: the low **14 bits** carry the distance (extending the max range to **16.384 m**) and the high **2 bits** carry the confidence level (`DEPTH_MASK` / `CONFIDENCE_MASK` in `adaps_dtof.h`).
+
+> 🧭 **Going deeper?** The [developer documentation](docs/README.md) adds a threading model, a single-frame sequence diagram, and a full API reference. All diagrams are generated from Graphviz sources via [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh).
+
+---
+
+## 3. Requirements
+
+**Hardware**
+- An embedded board with an **ADS6401 dToF module** connected over MIPI-CSI (reference: RK3568, RK3588).
+- The board's Linux kernel must include the **`ads6401` driver**, exposing `/dev/video0` + `/dev/media0` (V4L2) and `/dev/ads6401` (control ioctls).
+
+**Software**
+- **Qt 5.x** for the target architecture — either a cross-compilation SDK (recommended) or a native Qt toolchain on the board. Both shipping binaries are **aarch64**, and the two prebuilt libraries are aarch64-only, so a real target build needs the **board's aarch64 Qt sysroot** (apt's host Qt5 cannot link them).
+- The two prebuilt aarch64 libraries shipped in this repo: `libadaps_swift_decode.so`, `libAdapsSender.so`.
+- OpenSSL + zlib (`-lssl -lcrypto -lz`) for the target.
+- For the GUI build: a working display backend on the board (X11, Wayland, EGLFS or LinuxFB).
+
+> ℹ️ Make sure your board actually supports Qt before starting — that setup is outside the scope of this project.
+> The full dependency list and a host-side **compile-check** (validate the sources compile on an x86_64 box without a sysroot) are in [docs/build-environment.md](docs/build-environment.md).
+
+---
+
+## 4. Quick start
+
 ```bash
-mkdir -p /vendor/lib64
-mkdir -p /vendor/etc/camera
-mkdir -p /data/vendor/camera
+# 1. Build (with an aarch64 Qt5 cross-toolchain in PATH)
+qmake SpadisQT.pro            # GUI target
+make -j"$(nproc)"
+qmake SpadisQT_console.pro    # headless target
+make -j"$(nproc)"
+
+# 2. Create target directories (on the board)
+mkdir -p /vendor/lib64 /vendor/etc/camera /data/vendor/camera
+
+# 3. Deploy (SSH example — or use `adb push`)
+scp libadaps_swift_decode.so libAdapsSender.so  root@<board_ip>:/vendor/lib64/
+scp adapsdepthsettings.xml                      root@<board_ip>:/vendor/etc/camera/
+scp SpadisQT SpadisQT_console                   root@<board_ip>:/usr/bin/
+
+# 4. Run (on the board)
+chmod +x /usr/bin/SpadisQT /usr/bin/SpadisQT_console
+SpadisQT                     # GUI    (needs a display)
+SpadisQT_console             # headless
 ```
 
-#### **步骤 2A：通过 SSH 复制文件**
-若开发板支持 SSH，使用以下命令（请替换你的实际构建路径和 IP 地址）：
+📖 **New to this?** The step-by-step **[Porting & Development Guide](documents/SpadisQT_Porting_Guide_EN.md)** walks through hardware verification, toolchain setup, configuration, deployment, tuning and troubleshooting from scratch.
 
-```
-scp /您的/构建/路径/libadaps_swift_decode.so root@[开发板IP]:/vendor/lib64/
-scp /您的/构建/路径/libAdapsSender.so root@[开发板IP]:/vendor/lib64/
-scp /您的/构建/路径/adapsdepthsettings.xml root@[开发板IP]:/vendor/etc/camera/
-scp /您的/构建/路径/SpadisQT root@[开发板IP]:/usr/bin/
-scp /您的/构建/路径/SpadisQT_console root@[开发板IP]:/usr/bin/
-例如：
-scp Z:\for_docker\david\rk_build2025\app\SpadisQT\libadaps_swift_decode.so root@[fe80::5047:afff:fe7a:1234]:/vendor/lib64/
-scp Z:\for_docker\david\rk_build2025\app\SpadisQT\libAdapsSender.so root@[fe80::5047:afff:fe7a:1234]:/vendor/lib64/
-scp Z:\for_docker\david\rk_build2025\app\SpadisQT\adapsdepthsettings.xml root@[fe80::5047:afff:fe7a:1234]:/vendor/etc/camera/
-scp Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT root@[fe80::5047:afff:fe7a:1234]:/usr/bin/
-scp Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT_console root@[fe80::5047:afff:fe7a:1234]:/usr/bin/
-```
+> 🧪 **No sysroot yet?** You can still validate that the sources compile on a plain x86_64 Linux host (`sudo apt-get install -y qtbase5-dev qtbase5-dev-tools libssl-dev zlib1g-dev`, then `qmake` + `make`). The final link will fail on the aarch64 `.so` — that's expected. Details in [docs/build-environment.md](docs/build-environment.md).
 
-#### **步骤 2B：通过 ADB 复制文件**
-若使用 ADB，使用以下命令（请替换你的实际构建路径）：
+---
 
-```
-adb push /您的/构建/路径/libadaps_swift_decode.so /vendor/lib64/
-adb push /您的/构建/路径/libAdapsSender.so /vendor/lib64/
-adb push /您的/构建/路径/adapsdepthsettings.xml /vendor/etc/camera/
-adb push /您的/构建/路径/SpadisQT /usr/bin/
-adb push /您的/构建/路径/SpadisQT_console /usr/bin/
-例如：
-adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\libadaps_swift_decode.so /vendor/lib64/
-adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\libAdapsSender.so /vendor/lib64/
-adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\adapsdepthsettings.xml /vendor/etc/camera/
-adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT /usr/bin/
-adb push Z:\for_docker\david\rk_build2025\app\SpadisQT\SpadisQT_console /usr/bin/
-```
+## 5. Deployment layout
 
-#### **步骤 3：设置可执行权限**
-```
-chmod +x /usr/bin/SpadisQT
-chmod +x /usr/bin/SpadisQT_console
-```
+![Deployment](vx_images/deployment.png)
 
+| Path on board | Content |
+|---------------|---------|
+| `/usr/bin/SpadisQT`, `/usr/bin/SpadisQT_console` | The two executables |
+| `/vendor/lib64/libadaps_swift_decode.so`, `libAdapsSender.so` | Algorithm + host-transport libraries (the binary links with `-rpath /vendor/lib64`) |
+| `/vendor/etc/camera/adapsdepthsettings.xml` | Algorithm config — **must match your SoC** (see below) |
+| `/data/vendor/camera/` | Runtime dump directory (used by the `dump`/`save` env-var toggles) |
 
-#### **步骤 4：运行应用**
-```
-/usr/bin/SpadisQT
-或
-/usr/bin/SpadisQT_console
-```
-![SpadisQT](vx_images/411679556486902.png)
+> 🔧 **Per-SoC config knob.** In `adapsdepthsettings.xml`, `BufferWidthPHR` / `BufferWidthFHR` are platform-specific. For **RK3568 / RK3588** use `1280` / `4352` respectively. The file lists the correct values for SM8450/SM8250/SM8550/Hisilicon as well — set these before porting to a new SoC.
 
+---
 
-## 五、代码模块功能解析
- 详见[function_description](function_description)
+## 6. Configuration & tuning
 
-## 六、许可证信息
-SpadisQT 遵循以下开源许可证：
-1. **GNU LGPLv3**：详细条款见项目根目录 `LICENSE` 文件。
-2. **QT LGPL**：基于 QT 5.15 的 LGPL 许可，详情参考 [QT 官方文档](https://doc.qt.io/archives/qt-5.15/lgpl.html)。
+- **Compile-time switches** (set in the `.pro` files) gate whole subsystems: `RUN_ON_EMBEDDED_LINUX`, `RUN_ON_RK3568` vs RK3588 device nodes, `CONSOLE_APP_WITHOUT_GUI`, `STANDALONE_APP_WITHOUT_HOST_COMMUNICATION`, `ENABLE_POINTCLOUD_OUTPUT`, `ENABLE_COMPATIABLE_WITH_OLD_ALGO_LIB`.
+- **Runtime environment variables** (defined in `common.h`, prefixed `ENV_VAR_*`) toggle data dumping, file replay, mirroring, forced parameters and verbose logging — e.g. `debug_info_enable=true`, `save_frame_raw_data_enable=true`, `mirror_x_enable=true`, `raw_file_replay_enable=true`, `force_framerate_fps=30`.
 
+See the porting guide for the full reference tables.
 
-## 七、联系方式
-如有技术问题或支持需求，请联系：[ADAPS Photonics](https://adapsphotonics.com/)。
+---
+
+## 7. Documentation
+
+**Developer reference** (the code internals) — [`docs/`](docs/README.md):
+
+- **[Architecture](docs/architecture.md)** — layered design, core classes, threading, compile-time switches.
+- **[Data Flow](docs/data-flow.md)** — the frame pipeline, depth16 format, work modes.
+- **[API Reference](docs/api-reference.md)** — class APIs, the decode-lib & host-protocol contracts, env-var toggles.
+- **[Build Environment](docs/build-environment.md)** — dependencies, cross-build, host compile-check.
+
+**Integration guides** (getting it onto a board):
+
+- **[Porting & Development Guide (EN)](documents/SpadisQT_Porting_Guide_EN.md)** — full hands-on guide for first-time integrators.
+- **[移植与开发指南 (中文)](documents/SpadisQT_移植与开发指南.md)** — 中文完整移植开发文档。
+- **[Ads6401 dToF SDK for Linux — User Guide (PDF)](documents/Ads6401_dToF_SDK_For_Linux_User_Guide.pdf)** — the SDK reference manual.
+
+> Every diagram in this repo is generated from Graphviz sources in [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams/) by [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) — edit the `.dot`, not the image.
+
+---
+
+## 8. Support & License
+
+For technical questions, contact **[ADAPS Photonics](https://adapsphotonics.com/)**.
+
+SpadisQT is licensed under **[GNU LGPLv3](https://opensource.org/licenses/LGPL-3.0)** and uses Qt under the **[Qt LGPL](https://doc.qt.io/archives/qt-5.15/lgpl.html)**.
