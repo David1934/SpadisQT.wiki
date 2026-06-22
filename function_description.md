@@ -1,8 +1,12 @@
 # SpadisQT 应用程序功能介绍
 
+> 📘 本页为模块级概览。完整、随代码更新的 API 与数据结构请参阅仓库内权威文档：
+> [API 参考](https://github.com/David1934/SpadisQT/blob/main/docs/api-reference.zh_CN.md) ·
+> [数据流](https://github.com/David1934/SpadisQT/blob/main/docs/data-flow.zh_CN.md) ·
+> [架构](https://github.com/David1934/SpadisQT/blob/main/docs/architecture.zh_CN.md)。
 
 ## 一、核心概述  
-SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式Linux系统（如RK3568，Linux 5.10内核）。其核心功能是通过V4L2框架采集传感器原始MIPI数据，经专有算法库处理生成深度图或灰度图，并以RGB色彩可视化展示。应用支持SPOT和FLOOD两种dToF模组，依赖QT 5.x构建，仅支持Linux系统（因需使用Linux的V4L2 API）。
+SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式Linux系统（如RK3568，Linux 5.10内核）。其核心功能是通过V4L2框架采集传感器原始MIPI数据，经专有算法库处理生成深度图、灰度图、点云或点直方图数据，并以RGB色彩可视化展示。应用支持 Spot、Small-Flood、Big FoV Flood、Big FoV V2 Flood 四种 dToF 模组，依赖QT 5.x构建，仅支持Linux系统（因需使用Linux的V4L2 API）。
 
 ## 二、模块划分与功能解析  
 
@@ -48,7 +52,7 @@ SpadisQT是基于ADAPS ADS6401 dToF传感器的演示应用，运行于嵌入式
 **核心文件**：`adaps_dtof.cpp`、`adaps_dtof.h`、`depthmapwrapper.h`
 
 #### 功能描述：  
-- **原始数据解码**：调用专有算法库（如`DepthMapWrapperProcessFrame`），将传感器原始MIPI数据解码为16位深度图（低14位为距离，高2位为置信度）。  
+- **原始数据解码**：调用专有算法库（如`DepthMapWrapperProcessFrame`），将传感器原始MIPI数据解码为16位深度图（低14位为距离，最大量程扩展到16.384 m；高2位为置信度），并可同时输出点云（`pc_pkt_t`）与点直方图（`SpotHistogram`）数据。  
 - **帧完整性校验**：通过`FrameLossChecker`检查帧ID连续性，计算丢帧率，评估数据传输稳定性。  
 - **ROI（感兴趣区域）处理**：校验ROI坐标合法性（是否超出分辨率），根据锚点偏移（`rowOffset`/`colOffset`）校准坐标，过滤无效区域。  
 - **深度可视化辅助**：将深度值归一化为0-255灰度值，结合基础颜色映射生成RGB图像，供UI模块显示。  

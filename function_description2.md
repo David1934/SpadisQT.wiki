@@ -1,3 +1,6 @@
+> 📘 本页为逐文件源码解析。类的公开 API、枚举/结构体与外部契约（算法库 `depthmapwrapper.h`、主机协议、`ads6401` ioctl）请以仓库内权威文档为准：
+> [API 参考](https://github.com/David1934/SpadisQT/blob/main/docs/api-reference.zh_CN.md)。
+
 以下是对提供的所有 `.cpp` 文件的详细解析，涵盖核心功能、关键函数、逻辑流程及模块交互：
 
 

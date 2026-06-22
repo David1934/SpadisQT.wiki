@@ -1,17 +1,25 @@
 # SpadisQT 技术文档
 
+> 📘 **权威开发文档以仓库内 `docs/` 为准**（双语，随代码同步更新）：
+> [开发文档索引](https://github.com/David1934/SpadisQT/blob/main/docs/README.zh_CN.md) ·
+> [架构](https://github.com/David1934/SpadisQT/blob/main/docs/architecture.zh_CN.md) ·
+> [数据流](https://github.com/David1934/SpadisQT/blob/main/docs/data-flow.zh_CN.md) ·
+> [API 参考](https://github.com/David1934/SpadisQT/blob/main/docs/api-reference.zh_CN.md) ·
+> [构建环境](https://github.com/David1934/SpadisQT/blob/main/docs/build-environment.zh_CN.md) ·
+> [移植与开发指南](https://github.com/David1934/SpadisQT/blob/main/documents/SpadisQT_%E7%A7%BB%E6%A4%8D%E4%B8%8E%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.md)。
+> 本 Wiki 提供概览与快速上手；具体细节、版本号与 API 一律以 `docs/` 为准。
 
 ## 一、项目概述
 SpadisQT 是一款针对 ADAPS Photonics 公司 ADS6401 dToF（直接飞行时间）传感器的演示应用，旨在嵌入式 Linux 系统上运行。该应用通过 V4L2 框架采集传感器的原始 MIPI 数据，经专有算法库处理后转换为深度或灰度数据，并以 RGB 色彩可视化深度信息，方便用户直观解读。
 
-- **适用传感器**：ADAPS ADS6401 dToF 传感器模组。
+- **适用传感器**：ADAPS ADS6401 dToF 传感器模组，覆盖四种模组类型 —— Spot、Small-Flood、Big FoV Flood、Big FoV V2 Flood（由内核驱动 `ads6401` 通过 `ADAPS_GET_DTOF_MODULE_STATIC_DATA` 上报当前类型）。
 - **测试平台**：已在 RK3568 开发板（Linux 5.10 内核）上验证。
 - **开发框架**：基于 QT 5.x 构建，依赖 V4L2 接口（因此仅支持 Linux 系统，不支持 Windows）。
 
 
 ## 二、核心功能
 1. **数据采集**：通过 V4L2 框架与传感器交互，获取原始 MIPI 数据。
-2. **数据处理**：利用专有算法库将原始数据转换为深度数据或灰度数据。
+2. **数据处理**：利用专有算法库将原始数据转换为深度图、灰度图、**点云**（算法库 ≥ 3.5.6）及**点直方图**数据。
 3. **可视化展示**：将深度信息转换为 RGB 色彩进行展示，提升可读性。
 4. **模块识别**：通过 `ADAPS_GET_DTOF_MODULE_STATIC_DATA` ioctl 命令，从 Linux 内核驱动（`ads6401`）获取当前传感器模组类型。
 5. **辅助工具**：提供 CRC 校验、文件操作、图像格式转换（如 NV12 转 RGB、YUYV 转 RGB）等工具函数。
