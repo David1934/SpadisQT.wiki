@@ -1,6 +1,6 @@
 # SpadisQT — Architecture
 
-[简体中文](architecture.zh_CN.md) · [Docs index](README.md)
+[简体中文](architecture.zh_CN) · [Docs index](Developer-Docs)
 
 SpadisQT is a **userspace Qt 5 application** that turns raw MIPI frames from the ADAPS
 ADS6401 dToF sensor into depth / grayscale / point-cloud data, visualizes them, and
@@ -63,7 +63,7 @@ Signals cross the threads:
 - Frame uploads (`upload_frame_*`) are called **directly** from the worker thread into the
   `Host_Communication` singleton.
 
-See [Data Flow](data-flow.md) for the per-frame sequence.
+See [Data Flow](data-flow) for the per-frame sequence.
 
 ## 4. Compile-time feature switches
 
@@ -85,7 +85,7 @@ adding sources.
 
 ## 5. Versioning contract
 
-Two version triples must stay aligned (see [API Reference §6](api-reference.md#6-versioning)):
+Two version triples must stay aligned (see [API Reference §6](api-reference#6-versioning)):
 
 - **App version** — `VERSION_MAJOR/MINOR/REVISION` + `LAST_MODIFIED_TIME` in `common.h`
   (git commits are tagged like `v3.6.9_LM20260605A`).

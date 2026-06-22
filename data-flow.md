@@ -1,6 +1,6 @@
 # SpadisQT — Data Flow
 
-[简体中文](data-flow.zh_CN.md) · [Docs index](README.md)
+[简体中文](data-flow.zh_CN) · [Docs index](Developer-Docs)
 
 This document traces a frame from the sensor to the screen / host, describes the depth16
 format and the work modes, and shows the per-frame control flow.
@@ -40,7 +40,7 @@ The worker loop in `FrameProcessThread::run()` repeatedly:
 6. `VIDIOC_QBUF` re-queues the buffer; loop continues.
 
 Many steps are switchable at runtime via env vars (see
-[API Reference §7](api-reference.md#7-runtime-environment-variables)) — e.g. `skip_frame_decode`,
+[API Reference §7](api-reference#7-runtime-environment-variables)) — e.g. `skip_frame_decode`,
 `save_frame_raw_data_enable`, `raw_file_replay_enable`, `force_framerate_fps`.
 
 ## 3. The depth16 format

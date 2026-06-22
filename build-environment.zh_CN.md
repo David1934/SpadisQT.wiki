@@ -1,6 +1,6 @@
 # SpadisQT — 构建环境
 
-[English](build-environment.md) · [文档索引](README.zh_CN.md)
+[English](build-environment) · [文档索引](Developer-Docs.zh_CN)
 
 SpadisQT 是一个**嵌入式 Linux Qt 5 应用**。发布二进制为 **aarch64** 且链接两个仅 aarch64
 的预编译库，因此真正的目标构建需要 **aarch64 Qt 5 交叉工具链（板端 Qt sysroot）**，或在
@@ -36,7 +36,7 @@ make -j"$(nproc)"
 
 `CONFIG(debug, debug|release)` 选择模式：Release 定义 `BUILD_4_RELEASE` 并加上
 `-O3 -flto -fno-exceptions`；Debug 保留 `-rdynamic`，使 `main.cpp` 中的 `backtrace()`
-崩溃处理能解析函数名。产物在板上的落点见 [部署布局](../README_zh_CN.md#5-部署布局)。
+崩溃处理能解析函数名。产物在板上的落点见 [部署布局](README_zh_CN#5-部署布局)。
 
 ---
 
@@ -82,4 +82,4 @@ tools/gen_diagrams.sh        # 渲染 docs/images/*.{png,svg}，并刷新 vx_ima
 ```
 
 请修改 `tools/diagrams/` 中的 `.dot` 源文件，切勿改渲染出的图片。参见
-[文档索引](README.zh_CN.md#图表)。
+[文档索引](Developer-Docs.zh_CN#图表)。

@@ -1,6 +1,6 @@
 # SpadisQT — 数据流程
 
-[English](data-flow.md) · [文档索引](README.zh_CN.md)
+[English](data-flow) · [文档索引](Developer-Docs.zh_CN)
 
 本文追踪一帧从传感器到屏幕/上位机的全过程，说明 depth16 格式与工作模式，并展示单帧控制流。
 
@@ -36,7 +36,7 @@
 6. `VIDIOC_QBUF` 重新入队缓冲区；循环继续。
 
 许多步骤可在运行期经环境变量切换（见
-[API 文档 §7](api-reference.zh_CN.md#7-运行期环境变量-commonh)）——例如 `skip_frame_decode`、
+[API 文档 §7](api-reference.zh_CN#7-运行期环境变量-commonh)）——例如 `skip_frame_decode`、
 `save_frame_raw_data_enable`、`raw_file_replay_enable`、`force_framerate_fps`。
 
 ## 3. depth16 格式

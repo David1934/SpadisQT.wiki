@@ -1,23 +1,23 @@
 # SpadisQT 开发者文档
 
-[English](README.md) · [项目说明](../README_zh_CN.md) · [移植与开发指南](../documents/SpadisQT_移植与开发指南.md)
+[English](Developer-Docs) · [项目说明](README_zh_CN) · [移植与开发指南](SpadisQT_移植与开发指南)
 
 本目录是面向**在 SpadisQT 代码内部开发**的工程师的**技术参考**。如果你需要从零开始的
 上手式移植/集成步骤（硬件点亮、工具链、部署、调优），请改用
-[移植与开发指南](../documents/SpadisQT_移植与开发指南.md)。
+[移植与开发指南](SpadisQT_移植与开发指南)。
 
 ## 目录
 
 | 文档 | 内容 |
 |------|------|
-| [软件架构](architecture.zh_CN.md) | 分层设计、七个核心类、线程模型、编译期特性开关。 |
-| [数据流程](data-flow.zh_CN.md) | 端到端的帧处理流水线、depth16 格式、工作模式、单帧控制流。 |
-| [API 文档](api-reference.zh_CN.md) | 各类公开 API、关键枚举/结构体、算法库 `DepthMapWrapper*` 接口契约、上位机命令、`/dev/ads6401` ioctl、运行期环境变量开关。 |
-| [构建环境](build-environment.zh_CN.md) | 本地依赖部署、aarch64 交叉构建要求、宿主机编译验证方法。 |
+| [软件架构](architecture.zh_CN) | 分层设计、七个核心类、线程模型、编译期特性开关。 |
+| [数据流程](data-flow.zh_CN) | 端到端的帧处理流水线、depth16 格式、工作模式、单帧控制流。 |
+| [API 文档](api-reference.zh_CN) | 各类公开 API、关键枚举/结构体、算法库 `DepthMapWrapper*` 接口契约、上位机命令、`/dev/ads6401` ioctl、运行期环境变量开关。 |
+| [构建环境](build-environment.zh_CN) | 本地依赖部署、aarch64 交叉构建要求、宿主机编译验证方法。 |
 
 ## 图表
 
-所有图表均由 [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams/) 下的 Graphviz 源文件通过
+所有图表均由 [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams) 下的 Graphviz 源文件通过
 [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) 生成。**请勿手动修改渲染出的图片**——
 修改 `.dot` 源文件后重新运行脚本即可：
 

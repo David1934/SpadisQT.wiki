@@ -1,7 +1,7 @@
 # SpadisQT 移植与开发指南
 
 > 本文面向**首次接触 SpadisQT 的工程师**，从零讲解如何把这套 ADS6401 dToF 参考应用编译、部署并跑起来，以及如何移植到自己的开发板。
-> 配套阅读：[README（中文）](../README_zh_CN.md) · [SDK 用户手册 PDF](Ads6401_dToF_SDK_For_Linux_User_Guide.pdf) · [English version](SpadisQT_Porting_Guide_EN.md)
+> 配套阅读：[README（中文）](README_zh_CN) · [SDK 用户手册 PDF](Ads6401_dToF_SDK_For_Linux_User_Guide.pdf) · [English version](SpadisQT_Porting_Guide_EN)
 
 ---
 
@@ -39,8 +39,8 @@ ADS6401 传感器  ──MIPI──►  ads6401 内核驱动  ──►  /dev/vi
 ```
 
 完整架构与数据流见 README：
-- [架构总览](../vx_images/arch_overview.png)
-- [帧数据流](../vx_images/data_flow.png)
+- [架构总览](vx_images/arch_overview.png)
+- [帧数据流](vx_images/data_flow.png)
 
 **三件事必须同时具备，应用才能跑起来：**
 1. 内核里有 `ads6401` 驱动，且 `/dev/video0`、`/dev/media0`、`/dev/ads6401` 节点存在；
@@ -221,7 +221,7 @@ adb push SpadisQT_console         /usr/bin/
 chmod +x /usr/bin/SpadisQT /usr/bin/SpadisQT_console
 ```
 
-部署后开发板上的文件布局应如下（参见 [部署示意图](../vx_images/deployment.png)）：
+部署后开发板上的文件布局应如下（参见 [部署示意图](vx_images/deployment.png)）：
 
 | 路径 | 内容 |
 |------|------|
