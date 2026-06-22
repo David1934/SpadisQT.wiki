@@ -1,12 +1,12 @@
 # SpadisQT — 数据流程
 
-[English](data-flow.md) · [文档索引](README.zh_CN.md)
+[English](data-flow) · [文档索引](Developer-Docs.zh_CN)
 
 本文追踪一帧从传感器到屏幕/上位机的全过程，说明 depth16 格式与工作模式，并展示单帧控制流。
 
 ## 1. 帧处理流水线
 
-![帧数据流](images/data_flow.svg)
+![帧数据流](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/images/data_flow.svg)
 
 1. **ADS6401 传感器**推流原始 MIPI 数据（`V4L2_PIX_FMT_SBGGR8`）。
 2. **`V4L2`** 在其 `poll()` 循环中从 `/dev/video0` 出队 mmap 缓冲区，发出 `rx_new_frame(...)`。
@@ -24,7 +24,7 @@
 
 ## 2. 单帧控制流
 
-![单帧时序](images/capture_sequence.svg)
+![单帧时序](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/images/capture_sequence.svg)
 
 `FrameProcessThread::run()` 的工作循环反复执行：
 
@@ -36,7 +36,7 @@
 6. `VIDIOC_QBUF` 重新入队缓冲区；循环继续。
 
 许多步骤可在运行期经环境变量切换（见
-[API 文档 §7](api-reference.zh_CN.md#7-运行期环境变量-commonh)）——例如 `skip_frame_decode`、
+[API 文档 §7](api-reference.zh_CN#7-运行期环境变量-commonh)）——例如 `skip_frame_decode`、
 `save_frame_raw_data_enable`、`raw_file_replay_enable`、`force_framerate_fps`。
 
 ## 3. depth16 格式

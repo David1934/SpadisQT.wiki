@@ -4,7 +4,7 @@
 
 **一个运行于嵌入式 Linux 的 Qt 5 演示程序，用于采集、解码并可视化 ADAPS ADS6401 直接飞行时间（dToF）传感器的深度数据。**
 
-[English](README.md) · [移植与开发指南](documents/SpadisQT_移植与开发指南.md) · [Porting Guide (EN)](documents/SpadisQT_Porting_Guide_EN.md)
+[English](Home) · [移植与开发指南](SpadisQT_移植与开发指南) · [Porting Guide (EN)](SpadisQT_Porting_Guide_EN)
 
 [![License](https://img.shields.io/badge/License-LGPLv3-blue.svg)](https://opensource.org/licenses/LGPL-3.0)
 [![Platform](https://img.shields.io/badge/Platform-Embedded%20Linux-green.svg)](#3-环境要求)
@@ -45,7 +45,7 @@ ADS6401 芯片支持四种模块类型。执行 `ADAPS_GET_DTOF_MODULE_STATIC_DA
 
 | GUI — 深度彩色图 | GUI — 运行画面 |
 |---|---|
-| ![SpadisQT](vx_images/172133286252452.png) | ![SpadisQT](vx_images/47092456821829.png) |
+| ![SpadisQT](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/172133286252452.png) | ![SpadisQT](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/47092456821829.png) |
 
 ---
 
@@ -53,7 +53,7 @@ ADS6401 芯片支持四种模块类型。执行 `ADAPS_GET_DTOF_MODULE_STATIC_DA
 
 SpadisQT 是位于 `ads6401` 内核驱动与两个预编译 aarch64 库之上的一层轻量用户态程序。
 
-![架构总览](vx_images/arch_overview.png)
+![架构总览](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/arch_overview.png)
 
 | 组件 | 文件 | 职责 |
 |------|------|------|
@@ -67,11 +67,11 @@ SpadisQT 是位于 `ads6401` 内核驱动与两个预编译 aarch64 库之上的
 
 ### 帧数据流
 
-![数据流](vx_images/data_flow.png)
+![数据流](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/data_flow.png)
 
 > **深度16（depth16）格式** —— 改进版 Android `DEPTH16`：低 **14 位**表示距离（将最大量程扩展至 **16.384 米**），高 **2 位**表示置信度（见 `adaps_dtof.h` 中的 `DEPTH_MASK` / `CONFIDENCE_MASK`）。
 
-> 🧭 **想深入了解？** [开发者文档](docs/README.zh_CN.md) 另含线程模型、单帧时序图与完整 API 文档。所有图表均由 Graphviz 源文件经 [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) 生成。
+> 🧭 **想深入了解？** [开发者文档](Developer-Docs.zh_CN) 另含线程模型、单帧时序图与完整 API 文档。所有图表均由 Graphviz 源文件经 [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) 生成。
 
 ---
 
@@ -88,7 +88,7 @@ SpadisQT 是位于 `ads6401` 内核驱动与两个预编译 aarch64 库之上的
 - GUI 版本还需开发板具备可用的显示后端（X11、Wayland、EGLFS 或 LinuxFB）。
 
 > ℹ️ 开始前请先确认开发板已支持 Qt 环境，该部分配置不在本项目范围内。
-> 完整依赖列表，以及宿主机侧**编译验证**（无需 sysroot 即可在 x86_64 机器上校验源码可编译）见 [docs/build-environment.zh_CN.md](docs/build-environment.zh_CN.md)。
+> 完整依赖列表，以及宿主机侧**编译验证**（无需 sysroot 即可在 x86_64 机器上校验源码可编译）见 [docs/build-environment.zh_CN.md](build-environment.zh_CN)。
 
 ---
 
@@ -115,15 +115,15 @@ SpadisQT                     # GUI（需要显示屏）
 SpadisQT_console             # 无界面
 ```
 
-📖 **第一次接触？** 完整的 **[移植与开发指南](documents/SpadisQT_移植与开发指南.md)** 从零讲解硬件确认、工具链搭建、配置、部署、调优与排错。
+📖 **第一次接触？** 完整的 **[移植与开发指南](SpadisQT_移植与开发指南)** 从零讲解硬件确认、工具链搭建、配置、部署、调优与排错。
 
-> 🧪 **还没有 sysroot？** 你仍可在普通 x86_64 Linux 宿主机上校验源码能否编译（`sudo apt-get install -y qtbase5-dev qtbase5-dev-tools libssl-dev zlib1g-dev`，然后 `qmake` + `make`）。最终链接会因 aarch64 `.so` 而失败——这是预期内的。详见 [docs/build-environment.zh_CN.md](docs/build-environment.zh_CN.md)。
+> 🧪 **还没有 sysroot？** 你仍可在普通 x86_64 Linux 宿主机上校验源码能否编译（`sudo apt-get install -y qtbase5-dev qtbase5-dev-tools libssl-dev zlib1g-dev`，然后 `qmake` + `make`）。最终链接会因 aarch64 `.so` 而失败——这是预期内的。详见 [docs/build-environment.zh_CN.md](build-environment.zh_CN)。
 
 ---
 
 ## 5. 部署布局
 
-![部署布局](vx_images/deployment.png)
+![部署布局](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/deployment.png)
 
 | 开发板路径 | 内容 |
 |------------|------|
@@ -147,20 +147,20 @@ SpadisQT_console             # 无界面
 
 ## 7. 文档
 
-**开发者参考**（代码内部细节）—— [`docs/`](docs/README.zh_CN.md)：
+**开发者参考**（代码内部细节）—— [`docs/`](Developer-Docs.zh_CN)：
 
-- **[软件架构](docs/architecture.zh_CN.md)** —— 分层设计、核心类、线程模型、编译期开关。
-- **[数据流程](docs/data-flow.zh_CN.md)** —— 帧处理流水线、depth16 格式、工作模式。
-- **[API 文档](docs/api-reference.zh_CN.md)** —— 各类 API、解码库与上位机协议契约、环境变量开关。
-- **[构建环境](docs/build-environment.zh_CN.md)** —— 依赖、交叉构建、宿主机编译验证。
+- **[软件架构](architecture.zh_CN)** —— 分层设计、核心类、线程模型、编译期开关。
+- **[数据流程](data-flow.zh_CN)** —— 帧处理流水线、depth16 格式、工作模式。
+- **[API 文档](api-reference.zh_CN)** —— 各类 API、解码库与上位机协议契约、环境变量开关。
+- **[构建环境](build-environment.zh_CN)** —— 依赖、交叉构建、宿主机编译验证。
 
 **集成指南**（把它跑到板子上）：
 
-- **[移植与开发指南（中文）](documents/SpadisQT_移植与开发指南.md)** —— 面向首次集成者的完整实操文档。
-- **[Porting & Development Guide (English)](documents/SpadisQT_Porting_Guide_EN.md)** —— 英文完整移植开发文档。
-- **[Ads6401 dToF SDK for Linux 用户手册（PDF）](documents/Ads6401_dToF_SDK_For_Linux_User_Guide.pdf)** —— SDK 参考手册。
+- **[移植与开发指南（中文）](SpadisQT_移植与开发指南)** —— 面向首次集成者的完整实操文档。
+- **[Porting & Development Guide (English)](SpadisQT_Porting_Guide_EN)** —— 英文完整移植开发文档。
+- **[Ads6401 dToF SDK for Linux 用户手册（PDF）](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/Ads6401_dToF_SDK_For_Linux_User_Guide.pdf)** —— SDK 参考手册。
 
-> 本仓库所有图表均由 [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams/) 中的 Graphviz 源文件经 [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) 生成——请修改 `.dot` 而非图片。
+> 本仓库所有图表均由 [`tools/diagrams/`](https://github.com/David1934/SpadisQT/blob/main/tools/diagrams) 中的 Graphviz 源文件经 [`tools/gen_diagrams.sh`](https://github.com/David1934/SpadisQT/blob/main/tools/gen_diagrams.sh) 生成——请修改 `.dot` 而非图片。
 
 ---
 

@@ -1,7 +1,7 @@
 # SpadisQT Porting & Development Guide
 
 > This guide is written for **engineers meeting SpadisQT for the first time**. It walks through building, deploying and running the ADS6401 dToF reference app from scratch, and porting it to your own board.
-> Companion reading: [README (EN)](../Home.md) · [SDK User Guide PDF](Ads6401_dToF_SDK_For_Linux_User_Guide.pdf) · [中文版](SpadisQT_移植与开发指南.md)
+> Companion reading: [README (EN)](Home) · [SDK User Guide PDF](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/Ads6401_dToF_SDK_For_Linux_User_Guide.pdf) · [中文版](SpadisQT_移植与开发指南)
 
 ---
 
@@ -39,8 +39,8 @@ ADS6401 sensor  ──MIPI──►  ads6401 kernel driver  ──►  /dev/vide
 ```
 
 Full architecture & data flow are in the README:
-- [Architecture overview](../vx_images/arch_overview.png)
-- [Frame data flow](../vx_images/data_flow.png)
+- [Architecture overview](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/arch_overview.png)
+- [Frame data flow](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/data_flow.png)
 
 **Three things must be in place for the app to run:**
 1. The `ads6401` driver is in the kernel, and `/dev/video0`, `/dev/media0`, `/dev/ads6401` all exist;
@@ -227,7 +227,7 @@ adb push SpadisQT_console         /usr/bin/
 chmod +x /usr/bin/SpadisQT /usr/bin/SpadisQT_console
 ```
 
-Resulting on-board layout (see the [deployment diagram](../vx_images/deployment.png)):
+Resulting on-board layout (see the [deployment diagram](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/vx_images/deployment.png)):
 
 | Path | Content |
 |------|---------|
@@ -401,7 +401,7 @@ Set via `DEFINES +=` in the `.pro` files; each gates a whole feature block.
 
 ## Still stuck?
 
-- Read the [Ads6401 dToF SDK for Linux User Guide (PDF)](Ads6401_dToF_SDK_For_Linux_User_Guide.pdf);
+- Read the [Ads6401 dToF SDK for Linux User Guide (PDF)](https://raw.githubusercontent.com/wiki/David1934/SpadisQT/Ads6401_dToF_SDK_For_Linux_User_Guide.pdf);
 - Contact [ADAPS Photonics](https://adapsphotonics.com/).
 
 > Basic environment questions such as "does my board support Qt" are out of scope for this project — please research those yourself.
